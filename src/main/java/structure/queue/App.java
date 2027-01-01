@@ -10,7 +10,7 @@ public class App {
         test2();
     }
 
-    static void test1(){
+    static void test1() {
         ArrayQueue queue = new ArrayQueue(6);
         queue.push(1);
         queue.push(2);
@@ -23,7 +23,7 @@ public class App {
         System.out.println(queue);
     }
 
-    static void test2(){
+    static void test2() {
         ArrayQueue queue = new ArrayQueue(6);
         queue.push(1);
         queue.push(2);

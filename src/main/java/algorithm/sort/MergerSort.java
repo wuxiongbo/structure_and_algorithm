@@ -66,8 +66,7 @@ public class MergerSort {
             if (data[pointL] < data[pointR]) { // 左数组的 元素较小
                 temp[loc] = data[pointL];
                 pointL++;                      // 左数组 游标右移
-            }
-            else {                            // 右数组的 元素较小
+            } else {                            // 右数组的 元素较小
                 temp[loc] = data[pointR];
                 pointR++;                     // 右数组 游标右移
             }

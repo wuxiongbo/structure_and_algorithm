@@ -7,11 +7,12 @@ import java.util.Queue;
 
 /**
  * 二叉树
- * */
+ *
+ */
 public class BinaryTree {
 
 
-    private static class TreeNode{
+    private static class TreeNode {
 
         private char data;
         private TreeNode left;
@@ -23,24 +24,31 @@ public class BinaryTree {
             this.setLeft(left);
             this.setRight(right);
         }
+
         public char getData() {
             return data;
         }
+
         public void setData(char data) {
             this.data = data;
         }
+
         public TreeNode getLeft() {
             return left;
         }
+
         public void setLeft(TreeNode left) {
             this.left = left;
         }
+
         public TreeNode getRight() {
             return right;
         }
+
         public void setRight(TreeNode right) {
             this.right = right;
         }
+
         @Override
         public String toString() {
             final StringBuffer sb = new StringBuffer("TreeNode{");
@@ -50,46 +58,46 @@ public class BinaryTree {
         }
     }
 
-	public void print(TreeNode node){
-		System.out.print(node.getData());
-	}
+    public void print(TreeNode node) {
+        System.out.print(node.getData());
+    }
 
     //前序遍历(根，放到最前);  根(输出)  左  右
-	public void pre(TreeNode root){ //时间复杂度？O(n)、N^2; 每个点访问两次，O(2*n)=>O(n);
-		print(root);
+    public void pre(TreeNode root) { //时间复杂度？O(n)、N^2; 每个点访问两次，O(2*n)=>O(n);
+        print(root);
 
-		if(root.getLeft() != null){
-			pre(root.getLeft());	//认为是子树。可以看成分解子问题;
-		}
+        if (root.getLeft() != null) {
+            pre(root.getLeft());    //认为是子树。可以看成分解子问题;
+        }
 
-		if(root.getRight() != null){
-			pre(root.getRight());
-		}
-	}
+        if (root.getRight() != null) {
+            pre(root.getRight());
+        }
+    }
 
     //中序遍历(根，放到中间);  左  根(输出)  右
-	public void in(TreeNode root){
-		if(root.getLeft() != null){
-			in(root.getLeft());	//认为是子树,分解子问题；
-		}
+    public void in(TreeNode root) {
+        if (root.getLeft() != null) {
+            in(root.getLeft());    //认为是子树,分解子问题；
+        }
 
-		print(root);
+        print(root);
 
-		if(root.getRight() != null){
-			in(root.getRight());
-		}
-	}
+        if (root.getRight() != null) {
+            in(root.getRight());
+        }
+    }
 
     //后序遍历(根，放到最后);   左  右  根(输出)
-	public void post(TreeNode root){
-		if(root.getLeft() != null){
-			post(root.getLeft());	//认为是子树,分解子问题；
-		}
-		if(root.getRight() != null){
-			post(root.getRight());
-		}
-		print(root);
-	}
+    public void post(TreeNode root) {
+        if (root.getLeft() != null) {
+            post(root.getLeft());    //认为是子树,分解子问题；
+        }
+        if (root.getRight() != null) {
+            post(root.getRight());
+        }
+        print(root);
+    }
 
     /**
      * 层次遍历
@@ -105,13 +113,13 @@ public class BinaryTree {
 
         List<TreeNode> list = new LinkedList<>();
         queue.add(root);
-        while (queue.size()>0){
+        while (queue.size() > 0) {
             //出一个，进n个
 
             //出一个
             TreeNode node = queue.poll();
 
-            if(node != null){
+            if (node != null) {
                 print(node);
                 list.add(node);
 

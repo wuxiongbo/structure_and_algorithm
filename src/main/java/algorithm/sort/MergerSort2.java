@@ -86,7 +86,6 @@ public class MergerSort2 {
         System.out.println(Arrays.toString(data));
 
 
-
     }
 
 }

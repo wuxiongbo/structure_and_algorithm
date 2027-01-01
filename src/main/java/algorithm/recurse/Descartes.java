@@ -34,27 +34,28 @@ public class Descartes {
 //                descartes2(list, result2 , 0, new ArrayList<String>());
 
         List<List<String>> result3 =
-                descartes3(list,  new ArrayList<List<String>>(), 0, new ArrayList<String>());
+                descartes3(list, new ArrayList<List<String>>(), 0, new ArrayList<String>());
 
-        System.out.println("方法调用次数："+count);
+        System.out.println("方法调用次数：" + count);
         for (List<String> e : result3) {
             System.out.println(e);
         }
     }
+
     /**
      * <p>
      * Discription:笛卡尔乘积算法
      * 把一个
      * List{[1,2],
-     *      [3,4],
-     *      [a,b]}
-     *
+     * [3,4],
+     * [a,b]}
+     * <p>
      * 转化成
      * List{[1,3,a],[1,3,b],
-     *      [1,4,a],[1,4,b],
-     *      [2,3,a],[2,3,b],
-     *      [2,4,a],[2,4,b]}数组输出
-     *
+     * [1,4,a],[1,4,b],
+     * [2,3,a],[2,3,b],
+     * [2,4,a],[2,4,b]}数组输出
+     * <p>
      * 3个位，每个位2种情况。 2^3=8;
      * </p>
      *
@@ -92,7 +93,7 @@ public class Descartes {
 
     /**
      * 为了便于理解，做了些简化
-     *
+     * <p>
      * 方法调用次数：7
      *
      * @param dimValue 原List
@@ -110,7 +111,7 @@ public class Descartes {
 
         if (layer != dimValue.size() - 1) { //不是最后一层 子集合
 
-            if(childList.size()==0) descartes2(dimValue, result, layer + 1, curList);
+            if (childList.size() == 0) descartes2(dimValue, result, layer + 1, curList);
 
             for (int i = 0; i < childList.size(); i++) { //** 遍历 第layer组 子集合
 
@@ -137,8 +138,9 @@ public class Descartes {
 
     /**
      * 为了便于理解，进一步做简化
-     *
+     * <p>
      * 尾递归  方法调用次数：7
+     *
      * @param dimValue 原List
      * @param result   转化后的List
      * @param layer    原List中的第几组数据(0开始数)
@@ -161,7 +163,7 @@ public class Descartes {
             return result; // 最后一层元素添加完毕， 则直接返回 不执行后面的逻辑
         }
 
-        if(childList.size()==0) descartes3(dimValue, result, layer + 1, curList);
+        if (childList.size() == 0) descartes3(dimValue, result, layer + 1, curList);
 
         for (int i = 0; i < childList.size(); i++) { //** 遍历子集合
 

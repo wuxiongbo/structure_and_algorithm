@@ -45,19 +45,19 @@ public class MeetingGa {
         Scanner cin = new Scanner(System.in);
         List<Meeting> meetings = new ArrayList<>();
         int n = cin.nextInt(); // 会议个数
-        for (int i = 0 ;i < n; i++){
+        for (int i = 0; i < n; i++) {
             int start = cin.nextInt(); // 会议开始时间
             int end = cin.nextInt();   // 会议结束时间
-            Meeting meeting = new Meeting(i+1, start, end);
+            Meeting meeting = new Meeting(i + 1, start, end);
             meetings.add(meeting);
         }
 
         meetings.sort(null);//根据会议结束时间排序; 已实现Comparable，所以传入null
 
         int curTime = 0; //当前的时间(上个会议结束时间);   从一天的0点开始, 如果领导要求从8点开始, 那curTime=8
-        for(int i = 0 ; i < n; i ++){
+        for (int i = 0; i < n; i++) {
             Meeting meeting = meetings.get(i);
-            if(meeting.startTime >= curTime){  //会议的开始时间比我们当前的要大 表示可以开
+            if (meeting.startTime >= curTime) {  //会议的开始时间比我们当前的要大 表示可以开
                 System.out.println(meeting);
                 curTime = meeting.endTime;     //本次会议到的结束时间。
             }
